@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Momentum demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--serif:"IBM Plex Serif",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--r-sm:2px;--r-md:4px;--r-lg:8px}
+:root[data-theme=light]{color-scheme:light;--s1:#f4f3ee;--s2:#fff;--s3:#ebe9e2;--line:#d7d5cb;--ink:#15201b;--muted:#53605a;--brand:#1b5e4b;--brand-strong:#154a3b;--on-brand:#fff;--jade:#7cc4a2;--bone:#e8e1cf;--pos:#17617f;--neg:#a8322d;--sand:#d6c49a;--focus:#1b5e4b;--link:#1b5e4b}
+:root[data-theme=dark]{color-scheme:dark;--s1:#0e1512;--s2:#151f1b;--s3:#1c2823;--line:#2a3731;--ink:#eef1ec;--muted:#a2afa8;--brand:#1b5e4b;--brand-strong:#23775f;--on-brand:#fff;--jade:#7cc4a2;--bone:#26231b;--pos:#62b6d9;--neg:#ee7c74;--sand:#c9bc9a;--focus:#7cc4a2;--link:#7cc4a2}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--s1);color:var(--ink);font:15px/22px var(--sans)}
+h1,h2,h3{margin:0;font-weight:500}
+h1{font-family:var(--serif);font-size:28px;line-height:34px}
+h2{font-family:var(--serif);font-size:24px;line-height:30px}
+h3{font:600 17px/24px var(--sans)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}.cap{font-size:12px;line-height:16px;letter-spacing:.02em;font-weight:500;color:var(--muted)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:16px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+header.top{border-bottom:1px solid var(--line);background:var(--s1);position:sticky;top:0;z-index:10}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tab{appearance:none;border:0;background:none;color:var(--muted);font:500 15px var(--sans);padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--link)}
+.btn{appearance:none;display:inline-flex;align-items:center;height:36px;padding:0 16px;border:1px solid var(--muted);border-radius:var(--r-md);background:var(--s2);color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+.btn:hover{background:var(--s3)}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:var(--r-sm);font:500 12px var(--sans);letter-spacing:.02em;background:var(--sand);color:#1b1810}
+.chip.line{background:transparent;color:var(--ink);border:1px solid var(--muted)}
+main{padding-block:16px 48px;display:grid;gap:16px}
+.note{background:var(--bone);border-radius:0 var(--r-md) var(--r-md) 0;border-left:4px solid var(--brand);padding:10px 14px;font-size:14px;line-height:21px}
+.card{background:var(--s2);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px}
+.card h3{margin-bottom:8px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.kpi{background:var(--s2);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px}
+.kpi .v{font:500 28px/32px var(--mono)}
+.kpi .s{font-size:14px;line-height:20px;color:var(--muted)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font:500 12px/16px var(--sans);letter-spacing:.02em;color:var(--muted);border-bottom-color:var(--muted);white-space:nowrap}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.flag td:first-child{border-left:4px solid var(--link)}
+svg{display:block;max-width:100%}svg[role=img]{max-width:800px}
+.ax{fill:var(--muted);font:12px var(--mono)}
+.field{display:grid;gap:4px}.field label{font-size:14px;font-weight:500}
+input[type=range]{width:100%;accent-color:var(--brand)}
+input[type=number],select{height:36px;border:1px solid var(--muted);border-radius:var(--r-md);background:var(--s2);color:var(--ink);padding:0 10px;font:inherit;width:100%}
+input[type=number]{font-family:var(--mono);text-align:right}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:12px}
+.verdict{border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;background:var(--bone)}
+.verdict .big{font:500 24px/30px var(--serif)}
+ol.work{margin:8px 0 0;padding-left:20px;display:grid;gap:4px;font-size:14px}
+ol.work li span.mono{float:right}
+.step{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.road div{border:1px solid var(--line);border-radius:var(--r-md);padding:10px;background:var(--s2)}
+.foot{border-top:1px solid var(--line);padding-block:16px 32px;font-size:13px;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:6px}
+.legend svg{display:inline-block;vertical-align:middle;margin-right:6px}
+@media(max-width:600px){h1{font-size:24px}.kpi .v{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand"><h1>Momentum</h1><span class="chip">Demo · synthetic data</span></div>
+    <button class="btn" id="themeBtn" type="button">Dark theme</button>
+  </div>
+  <nav class="wrap tabs" role="tablist" aria-label="Momentum sections" id="tabs"></nav>
+</header>
+<main id="main" class="wrap"></main>
+<footer class="wrap foot">
+  <div>Momentum · a Māia Ventures company</div>
+  <div>Concept demo of the original Momentum idea: a finance tool that looks forward and tells you what to do, built for income that varies month to month. Every name, balance and transaction is invented, and none of it is financial advice. Loads IBM Plex from Google Fonts when online and falls back to system fonts. No other network requests, no analytics.</div>
+</footer>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var sum=function(a,f){return a.reduce(function(s,x){return s+f(x)},0)};
+function fmt(n,d){d=d==null?0:d;var s=Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});return(n<0&&parseFloat(s.replace(/,/g,''))!==0?'−':'')+s}
+function $$(n,d){return(n<0?'−':'')+'$'+fmt(Math.abs(n),d==null?0:d)}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function compact(n){var a=Math.abs(n);return(n<0?'−':'')+'$'+(a>=1e3?(a/1e3).toFixed(a>=1e4?0:1)+'k':a.toFixed(0))}
+/* ---------- synthetic data ---------- */
+var INCOME=[11200,6800,9400,4200,12800,8100];           /* last six months, invoiced and paid */
+var TRAIL=sum(INCOME,function(x){return x})/INCOME.length;
+var sorted=INCOME.slice().sort(function(a,b){return a-b});
+var P25=sorted[1]+0.25*(sorted[2]-sorted[1]);           /* conservative income: 25th percentile */
+var START=12400;
+var MER=[
+{m:'Greenfield Grocers',cat:'Groceries',p:.33,avg:74,ess:true},
+{m:'QuickBite Delivery',cat:'Dining and delivery',p:.27,avg:31},
+{m:'Nori House',cat:'Dining and delivery',p:.09,avg:58},
+{m:'Corner Coffee',cat:'Coffee',p:.45,avg:6.5},
+{m:'Rideo',cat:'Rides',p:.12,avg:24},
+{m:'Parcel Online',cat:'Shopping',p:.10,avg:62},
+{m:'StreamBox',cat:'Subscriptions',monthly:17.99,ess:true},
+{m:'Cadence Fitness',cat:'Subscriptions',monthly:59,ess:true},
+{m:'TransitPass',cat:'Transport',monthly:156,ess:true}];
+var CARDS=[{n:'Everyday Visa',apr:20.99,bal:2840,min:57,due:6},{n:'Travel Mastercard',apr:22.99,bal:1260,min:25,due:12},{n:'Store card',apr:28.99,bal:640,min:25,due:3}];
+var MINS=sum(CARDS,function(c){return c.min});
+var TAXR=0.25;                                           /* share of each invoice set aside for tax */
+var FIXED=2350+640+140+MINS;                              /* rent, utilities and insurance, phone and internet, card minimums */
+var r=rng(20261108),TX=[];
+MER.forEach(function(m){for(var d=0;d<90;d++){
+  if(m.monthly){if(d%30===12)TX.push({d:d,m:m.m,cat:m.cat,amt:m.monthly})}
+  else if(r()<m.p)TX.push({d:d,m:m.m,cat:m.cat,amt:Math.round(m.avg*(0.7+0.6*r())*100)/100})}});
+var MS=MER.map(function(m){var t=TX.filter(function(x){return x.m===m.m});return{m:m.m,cat:m.cat,ess:!!m.ess,sub:m.cat==='Subscriptions',n:t.length,tot:sum(t,function(x){return x.amt}),avg:t.length?sum(t,function(x){return x.amt})/t.length:0,mon:sum(t,function(x){return x.amt})/3}});
+var VAR=sum(MS,function(x){return x.mon});
+var SPEND=FIXED+VAR;
+var TARGET=3*SPEND;
+var S={tab:'overview',pct:70,min:8,mon:60,price:2400,months:6,cash:1500,theme:'light'};
+var TABS=[['overview','Overview'],['forecast','Forecast'],['afford','Affordability'],['habits','Habits'],['cards','Cards']];
+function kpi(l,v,s){return '<div class="kpi"><div class="cap">'+l+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>'}
+function frame(W,H,pl,pr,pt,pb,x0,x1,y0,y1){return{X:function(x){return pl+(x-x0)/(x1-x0)*(W-pl-pr)},Y:function(y){return H-pb-(y-y0)/(y1-y0)*(H-pt-pb)}}}
+/* ---------- forecast ---------- */
+function sim(pct){var bal=START,o=[bal],inc=TRAIL*pct/100*(1-TAXR);for(var d=1;d<=90;d++){if(d%30===1)bal-=FIXED;bal-=VAR/30;if(d===15||d===45||d===75)bal+=inc;o.push(bal)}return o}
+function forecast(){
+  var a=sim(S.pct),b=sim(100),c=sim(50),all=a.concat(b,c),mn=Math.min.apply(null,all),mx=Math.max.apply(null,all),pad=(mx-mn)*.08;mn=Math.min(mn-pad,0);mx+=pad;
+  var W=640,H=250,pl=58,pr=70,pt=10,pb=26,f=frame(W,H,pl,pr,pt,pb,0,90,mn,mx);
+  function path(v){return v.map(function(y,i){return(i?'L':'M')+f.X(i).toFixed(1)+','+f.Y(y).toFixed(1)}).join('')}
+  var ticks='';for(var i=0;i<=4;i++){var v=mn+(mx-mn)*i/4;ticks+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+f.Y(v)+'" y2="'+f.Y(v)+'" stroke="var(--line)"/><text class="ax" x="'+(pl-6)+'" y="'+(f.Y(v)+4)+'" text-anchor="end">'+compact(v)+'</text>'}
+  var L=[{t:'Yours',y:f.Y(a[90])},{t:'100%',y:f.Y(b[90])},{t:'50%',y:f.Y(c[90])}].sort(function(p,q){return p.y-q.y});
+  for(var li=1;li<L.length;li++)if(L[li].y<L[li-1].y+15)L[li].y=L[li-1].y+15;
+  var labels=L.map(function(l){return '<text class="ax" x="'+(W-pr+6)+'" y="'+(l.y+4)+'">'+l.t+'</text>'}).join('');
+  var tg=f.Y(TARGET);
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Projected cash balance over 90 days">'+ticks+'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+tg+'" y2="'+tg+'" stroke="var(--muted)" stroke-dasharray="2 4"/><text class="ax" x="'+(pl+4)+'" y="'+(tg-4)+'">Buffer target '+compact(TARGET)+'</text>'
+   +'<path d="'+path(b)+'" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4"/><path d="'+path(c)+'" fill="none" stroke="var(--neg)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/><path d="'+path(a)+'" fill="none" stroke="var(--link)" stroke-width="3"/>'
+   +labels
+   +'<text class="ax" x="'+pl+'" y="'+(H-6)+'">Today</text><text class="ax" x="'+(W-pr)+'" y="'+(H-6)+'" text-anchor="end">Day 90</text></svg>';
+  var low=Math.min.apply(null,a),lowDay=a.indexOf(low),runway=START/SPEND;
+  return {svg:svg,low:low,lowDay:lowDay,runway:runway}}
+function forecastHtml(){var F=forecast();
+  return '<div id="fcOut">'+F.svg+'<div class="legend"><span><svg width="28" height="8"><line x1="0" x2="28" y1="4" y2="4" stroke="var(--link)" stroke-width="3"/></svg>Your scenario ('+S.pct+'% of average billing)</span><span><svg width="28" height="8"><line x1="0" x2="28" y1="4" y2="4" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4"/></svg>Average billing (100%)</span><span><svg width="28" height="8"><line x1="0" x2="28" y1="4" y2="4" stroke="var(--neg)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/></svg>Billing gap (50%)</span></div>'
+   +'<div class="kpis" style="margin-top:12px">'+kpi('Lowest balance in 90 days',$$(F.low),'On day '+F.lowDay)+kpi('Cash runway with no income',fmt(F.runway,1)+' months','Balance divided by monthly spending')+kpi('Gap to a three-month buffer',START>=TARGET?'None':$$(TARGET-START),'Target '+$$(TARGET))+'</div></div>'}
+function forecastTab(){
+  return '<section class="card"><h3>Where will my cash be in 90 days?</h3><p class="muted" style="margin-top:0">Income arrives as three invoices, on days 15, 45 and 75. Slide the scenario to see what a slower stretch of billing does to your balance.</p><div class="sl"><div class="field"><label for="pct">Billing next three months: <output id="oPct" class="mono">'+S.pct+'%</output> of your six-month average ('+$$(TRAIL)+' before tax)</label><input id="pct" type="range" min="40" max="120" step="5" value="'+S.pct+'" data-act="pct"></div></div>'+forecastHtml()
+   +'<details style="margin-top:12px"><summary>Show the working</summary><ol class="work"><li>Starting balance <span class="mono">'+$$(START)+'</span></li><li>Fixed costs each month (rent, utilities and insurance, phone and internet, card minimums) <span class="mono">'+$$(FIXED)+'</span></li><li>Variable spending each month (average of the last 90 days) <span class="mono">'+$$(VAR)+'</span></li><li>Average monthly billing, last six months, before tax <span class="mono">'+$$(TRAIL)+'</span></li><li>Share of each invoice set aside for tax <span class="mono">'+fmt(TAXR*100)+'%</span></li><li>Balance each day = yesterday − variable spending ÷ 30, − fixed costs on days 1, 31 and 61, + invoice after tax on days 15, 45 and 75</li></ol></details></section>'}
+/* ---------- habits ---------- */
+function habitsCalc(){return MS.filter(function(x){return!x.ess&&!x.sub}).map(function(x){x.flag=x.n>=S.min&&x.mon>=S.mon;return x})}
+function habitsHtml(){var rows=habitsCalc().sort(function(a,b){return b.mon-a.mon}),fl=rows.filter(function(x){return x.flag}),tot=sum(fl,function(x){return x.mon});
+  return '<div class="kpis" style="margin-bottom:12px">'+kpi('Habitual spend you may not be tracking',$$(tot)+' a month',fl.length+' merchants flagged')+kpi('Over a year',$$(tot*12),'At the current pace')+'</div><div class="tw"><table><thead><tr><th>Merchant</th><th>Category</th><th class="n">Times, 90 days</th><th class="n">Average ticket</th><th class="n">Per month</th><th class="n">Per year</th><th>Flagged</th></tr></thead><tbody>'
+   +rows.map(function(x){return '<tr class="'+(x.flag?'flag':'')+'"><td>'+x.m+'</td><td>'+x.cat+'</td><td class="n">'+x.n+'</td><td class="n">'+$$(x.avg,2)+'</td><td class="n">'+$$(x.mon)+'</td><td class="n">'+$$(x.mon*12)+'</td><td>'+(x.flag?'<b>Yes</b>':'No')+'</td></tr>'}).join('')+'</tbody></table></div>'}
+function habitsTab(){return '<section class="card"><h3>What am I spending on without noticing?</h3><p class="muted" style="margin-top:0">Rule: a merchant is flagged when it is not an essential or a subscription, appears at least this many times in 90 days, and averages at least this much a month.</p><div class="sl"><div class="field"><label for="hMin">Minimum visits: <output id="oMin" class="mono">'+S.min+'</output></label><input id="hMin" type="range" min="2" max="30" step="1" value="'+S.min+'" data-act="hmin"></div><div class="field"><label for="hMon">Minimum per month: <output id="oMon" class="mono">$'+S.mon+'</output></label><input id="hMon" type="range" min="10" max="300" step="10" value="'+S.mon+'" data-act="hmon"></div></div><div id="hOut">'+habitsHtml()+'</div></section>'}
+/* ---------- affordability ---------- */
+function disc(){var by={};MS.filter(function(x){return!x.ess&&!x.sub}).forEach(function(x){by[x.cat]=(by[x.cat]||0)+x.mon});return Object.keys(by).map(function(k){return{cat:k,mon:by[k]}})}
+function affordCalc(){var topUp=Math.max(0,TARGET-START)/12,surplus=P25*(1-TAXR)-SPEND-topUp,avail=Math.max(0,surplus),need=S.price/S.months,short=need-avail,d=disc(),dTot=sum(d,function(x){return x.mon}),cap=0.35*dTot;
+  var o={topUp:topUp,surplus:surplus,avail:avail,need:need,short:short,dTot:dTot,cap:cap,d:d};
+  if(short<=0)o.v='yes';else if(short<=cap)o.v='cut';else{o.v='no';var mm=Math.ceil(S.price/(avail+cap));o.mm=avail+cap>0?mm:99}
+  return o}
+function ml(n){return n+(n===1?' month':' months')}
+function affordHtml(){var a=affordCalc(),h='<div class="verdict">';
+  if(a.v==='yes')h+='<div class="big">Yes, it fits inside your monthly surplus.</div><p>'+$$(a.need)+' a month for '+ml(S.months)+' leaves '+$$(a.avail-a.need)+' of surplus each month.</p>';
+  else if(a.v==='cut')h+='<div class="big">Yes, if you cut '+$$(a.short)+' a month for '+ml(S.months)+'.</div><p>Your surplus covers '+$$(a.avail)+' of the '+$$(a.need)+' a month. The rest comes from discretionary spending, split in proportion to what you spend now:</p><ul style="margin:4px 0 0;padding-left:20px">'+a.d.map(function(x){return '<li>'+x.cat+': cut <b class="mono">'+$$(a.short*x.mon/a.dTot)+'</b> of '+$$(x.mon)+'</li>'}).join('')+'</ul>';
+  else h+='<div class="big">Not yet at '+ml(S.months)+'.</div><p>Even with the maximum sensible cut ('+$$(a.cap)+' a month, 35% of discretionary spending), you would be '+$$(a.short-a.cap)+' a month short. '+(a.mm<=24?'Spreading it over <b>'+a.mm+' months</b> would work.':'Wait until billing recovers or the buffer is rebuilt.')+'</p>';
+  h+='</div><details style="margin-top:12px"><summary>Show the working</summary><ol class="work"><li>Conservative monthly billing (25th percentile of the last six months) <span class="mono">'+$$(P25)+'</span></li><li>After '+fmt(TAXR*100)+'% set aside for tax <span class="mono">'+$$(P25*(1-TAXR))+'</span></li><li>Less monthly spending (fixed plus variable) <span class="mono">'+$$(-SPEND)+'</span></li><li>Less buffer top-up (gap to three months of spending, over 12 months) <span class="mono">'+$$(-a.topUp)+'</span></li><li>Monthly surplus <span class="mono">'+$$(a.surplus)+'</span></li><li>Monthly cost of this purchase ('+$$(S.price)+' ÷ '+S.months+') <span class="mono">'+$$(a.need)+'</span></li><li>Shortfall <span class="mono">'+$$(Math.max(0,a.short))+'</span></li><li>Most you could cut (35% of '+$$(a.dTot)+' discretionary) <span class="mono">'+$$(a.cap)+'</span></li></ol></details>';
+  return h}
+function affordTab(){return '<section class="card"><h3>Can I afford this?</h3><p class="muted" style="margin-top:0">Built on the conservative income figure, so a quiet quarter does not turn a yes into a problem.</p><div class="sl"><div class="field"><label for="pre">Example purchase</label><select id="pre" data-act="pre"><option value="2400">Laptop, $2,400</option><option value="3800">Conference trip, $3,800</option><option value="7500">Home office renovation, $7,500</option></select></div><div class="field"><label for="price">Price</label><input id="price" type="number" min="100" step="100" value="'+S.price+'" data-act="price"></div><div class="field"><label for="mo">Pay over</label><select id="mo" data-act="mo">'+[1,3,6,12].map(function(m){return '<option value="'+m+'"'+(S.months===m?' selected':'')+'>'+m+(m===1?' month':' months')+'</option>'}).join('')+'</select></div></div><div id="aOut">'+affordHtml()+'</div></section>'}
+/* ---------- cards ---------- */
+function cardPlan(){var cash=Math.max(S.cash,MINS),left=cash-MINS,plan=CARDS.map(function(c){return{c:c,pay:c.min}});
+  plan.slice().sort(function(a,b){return b.c.apr-a.c.apr}).forEach(function(p){var room=p.c.bal-p.pay,add=Math.min(room,left);p.pay+=add;left-=add});
+  plan.forEach(function(p){p.int=(p.c.bal-p.pay)*p.c.apr/1200;p.int0=(p.c.bal-p.c.min)*p.c.apr/1200});
+  return{plan:plan,cash:cash,left:left,saved:sum(plan,function(p){return p.int0-p.int})}}
+function cardsHtml(){var P=cardPlan(),by=P.plan.slice().sort(function(a,b){return a.c.due-b.c.due});
+  return '<div class="verdict"><div class="big">This cycle</div><ul style="margin:6px 0 0;padding-left:20px">'+by.map(function(p){return '<li>Pay <b class="mono">'+$$(p.pay)+'</b> to '+p.c.n+' within '+p.c.due+' days'+(p.pay>p.c.min?' (minimum '+$$(p.c.min)+' plus '+$$(p.pay-p.c.min)+' extra)':' (minimum only)')+'</li>'}).join('')+'</ul><p style="margin-bottom:0">Interest avoided each month compared with paying minimums only: <b class="mono">'+$$(P.saved,2)+'</b>.'+(P.left>0?' Unallocated cash: '+$$(P.left)+'.':'')+'</p></div>'
+   +'<div class="tw" style="margin-top:12px"><table><thead><tr><th>Card</th><th class="n">Rate</th><th class="n">Balance</th><th class="n">Minimum</th><th class="n">Due in</th><th class="n">Paying</th><th class="n">Interest next month</th></tr></thead><tbody>'+P.plan.map(function(p){return '<tr><td>'+p.c.n+'</td><td class="n">'+fmt(p.c.apr,2)+'%</td><td class="n">'+$$(p.c.bal)+'</td><td class="n">'+$$(p.c.min)+'</td><td class="n">'+p.c.due+' days</td><td class="n"><b>'+$$(p.pay)+'</b></td><td class="n">'+$$(p.int,2)+'</td></tr>'}).join('')+'</tbody></table></div>'
+   +'<details style="margin-top:12px"><summary>Show the working</summary><ol class="work"><li>Cash set aside for cards this cycle <span class="mono">'+$$(P.cash)+'</span></li><li>Minimum payments on all cards come first <span class="mono">'+$$(-MINS)+'</span></li><li>Remaining cash goes to the highest rate first, up to each balance (avalanche method) <span class="mono">'+$$(P.cash-MINS)+'</span></li><li>Interest next month = balance after payment × rate ÷ 12</li></ol></details>'}
+function cardsTab(){return '<section class="card"><h3>Which card should I pay, and by when?</h3><p class="muted" style="margin-top:0">Credit card balances and due dates are what make a payment recommendation possible, which is why cards are in scope from the start.</p><div class="sl"><div class="field"><label for="cash">Cash for cards this cycle: <output id="oCash" class="mono">'+$$(S.cash)+'</output></label><input id="cash" type="range" min="150" max="4750" step="50" value="'+S.cash+'" data-act="cash"></div></div><div id="cOut">'+cardsHtml()+'</div></section>'}
+/* ---------- overview ---------- */
+function overview(){var F=forecast(),H=habitsCalc().filter(function(x){return x.flag}),ht=sum(H,function(x){return x.mon}),nx=CARDS.slice().sort(function(a,b){return a.due-b.due})[0],a=affordCalc();
+  return '<div class="note">Concept demo of the original Momentum idea. Every figure below is deterministic arithmetic on invented data, with the working one click away. No language model is involved.</div>'
+  +'<section class="kpis">'+kpi('Cash runway',fmt(F.runway,1)+' months','Target is three months of spending')+kpi('Habitual spend flagged',$$(ht)+' a month',H.length+' merchants, over '+$$(ht*12)+' a year')+kpi('Next card payment',nx.n,'Minimum '+$$(nx.min)+', due in '+nx.due+' days')+kpi('Monthly surplus (conservative)',$$(a.surplus),'After spending and buffer top-up')+'</section>'
+  +'<section class="card"><h3>What Momentum is for</h3><p style="margin-top:0">Most finance apps are a rear-view mirror. Momentum looks forward and answers the question that follows: what should I do about it? The four tabs are the four intelligence capabilities from the original product plan.</p><div class="road"><div><div class="cap">Forecast</div><b>Where will my cash be in 90 days?</b></div><div><div class="cap">Affordability</div><b>Can I afford this, and what would I cut?</b></div><div><div class="cap">Habits</div><b>What am I spending on without noticing?</b></div><div><div class="cap">Cards</div><b>Which card do I pay, and by when?</b></div></div></section>'
+  +'<section class="card"><h3>Original build plan</h3><div class="road"><div><span class="chip line">Complete</span><p style="margin:6px 0 0"><b>Phase 1.</b> Transaction foundation: import, receipt scanning, sync.</p></div><div><span class="chip line">In progress</span><p style="margin:6px 0 0"><b>Phase 2A.</b> Insight dashboards that work without AI.</p></div><div><span class="chip line">Planned</span><p style="margin:6px 0 0"><b>Phase 2B.</b> Financial profile and bank data integration.</p></div><div><span class="chip line">Future</span><p style="margin:6px 0 0"><b>Phase 3.</b> The intelligence layer shown in this demo.</p></div></div></section>'}
+function render(){
+  $('#tabs').innerHTML=TABS.map(function(t){return '<button class="tab" role="tab" type="button" data-act="tab" data-v="'+t[0]+'" aria-selected="'+(S.tab===t[0])+'">'+t[1]+'</button>'}).join('');
+  $('#main').innerHTML=({overview:overview,forecast:forecastTab,afford:affordTab,habits:habitsTab,cards:cardsTab})[S.tab]();
+  if(S.tab==='afford'){var pre=$('#pre');pre.value=['2400','3800','7500'].indexOf(String(S.price))>-1?String(S.price):'2400'}}
+document.addEventListener('click',function(e){var el=e.target.closest('[data-act=tab]');if(el){S.tab=el.dataset.v;render();window.scrollTo(0,0)}});
+document.addEventListener('input',function(e){var el=e.target,a=el.dataset.act;if(!a)return;
+  if(a==='pct'){S.pct=+el.value;$('#oPct').textContent=S.pct+'%';$('#fcOut').outerHTML=forecastHtml()}
+  else if(a==='hmin'){S.min=+el.value;$('#oMin').textContent=S.min;$('#hOut').innerHTML=habitsHtml()}
+  else if(a==='hmon'){S.mon=+el.value;$('#oMon').textContent='$'+S.mon;$('#hOut').innerHTML=habitsHtml()}
+  else if(a==='price'){S.price=Math.max(100,+el.value||100);$('#aOut').innerHTML=affordHtml()}
+  else if(a==='cash'){S.cash=+el.value;$('#oCash').textContent=$$(S.cash);$('#cOut').innerHTML=cardsHtml()}});
+document.addEventListener('change',function(e){var el=e.target,a=el.dataset.act;
+  if(a==='pre'){S.price=+el.value;$('#price').value=S.price;$('#aOut').innerHTML=affordHtml()}
+  else if(a==='mo'){S.months=+el.value;$('#aOut').innerHTML=affordHtml()}});
+$('#themeBtn').addEventListener('click',function(){S.theme=S.theme==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',S.theme);this.textContent=S.theme==='light'?'Dark theme':'Light theme'});
+render();
+})();
+</script>
+</body>
+</html>
